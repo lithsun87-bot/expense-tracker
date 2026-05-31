@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💰 บันทึกรายรับ-รายจ่าย</title>
+
+  <!-- Google Fonts: Prompt (Thai) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- html2canvas for Download Summary feature -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- ── HEADER ─────────────────────────────────── -->
+  <div class="header">
+    <div class="logo">🌸</div>
+    <h1>บันทึกรายรับ-รายจ่าย</h1>
+    <p>Personal Income &amp; Expense Tracker</p>
+  </div>
+
+  <!-- ── SUMMARY DASHBOARD (captured by html2canvas) ── -->
+  <div class="card" id="summary-section">
+    <div class="card-title">✨ สรุปยอดประจำเดือน</div>
+    <div class="summary-grid">
+      <!-- Total Income -->
+      <div class="summary-box income">
+        <div class="label">💚 รายรับรวม</div>
+        <div class="amount" id="total-income">฿0</div>
+      </div>
+      <!-- Total Expense -->
+      <div class="summary-box expense">
+        <div class="label">🩷 รายจ่ายรวม</div>
+        <div class="amount" id="total-expense">฿0</div>
+      </div>
+    </div>
+    <!-- Net Balance -->
+    <div class="summary-balance">
+      <div class="label">💰 ยอดคงเหลือเดือนนี้</div>
+      <div class="amount zero" id="net-balance">฿0</div>
+    </div>
+  </div>
+
+  <!-- ── INPUT FORM ─────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">📝 เพิ่มรายการใหม่</div>
+
+    <!-- Type: Income / Expense -->
+    <div class="form-group">
+      <label class="form-label">ประเภท</label>
+      <div class="type-toggle">
+        <!-- Income radio -->
+        <input type="radio" name="tx-type" id="type-income" value="income" checked />
+        <label for="type-income">💚 รายรับ</label>
+
+        <!-- Expense radio -->
+        <input type="radio" name="tx-type" id="type-expense" value="expense" />
+        <label for="type-expense">🩷 รายจ่าย</label>
+      </div>
+    </div>
+
+    <!-- Amount -->
+    <div class="form-group">
+      <label class="form-label" for="tx-amount">จำนวนเงิน (บาท)</label>
+      <input
+        class="input-field"
+        type="number"
+        id="tx-amount"
+        placeholder="0.00"
+        min="0"
+        step="0.01"
+      />
+    </div>
+
+    <!-- Note / Description -->
+    <div class="form-group">
+      <label class="form-label" for="tx-note">รายละเอียด</label>
+      <input
+        class="input-field"
+        type="text"
+        id="tx-note"
+        placeholder="เช่น ค่าอาหาร, ค่าเดินทาง..."
+        maxlength="80"
+      />
+    </div>
+
+    <!-- Slip Upload -->
+    <div class="form-group">
+      <label class="form-label">สลิป / หลักฐาน (ไม่บังคับ)</label>
+      <div class="upload-area" id="upload-area">
+        <input type="file" id="slip-input" accept="image/*" onchange="previewSlip(event)" />
+        <div class="upload-icon">🧾</div>
+        <div class="upload-text">แตะเพื่ออัปโหลดรูปสลิป</div>
+      </div>
+      <!-- Slip Preview -->
+      <div id="slip-preview-wrap">
+        <img id="slip-preview-img" src="" alt="slip preview" />
+        <button id="slip-clear-btn" onclick="clearSlip()">✕ ลบรูป</button>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn-submit" onclick="addTransaction()">
+      ＋ บันทึกรายการ
+    </button>
+  </div>
+
+  <!-- ── TRANSACTION HISTORY ────────────────────── -->
+  <div class="card" id="history-section">
+    <div class="card-title">📋 รายการทั้งหมด</div>
+    <ul class="tx-list" id="tx-list">
+      <!-- Populated by app.js -->
+    </ul>
+  </div>
+
+  <!-- Clear All -->
+  <button class="btn-clear" onclick="clearAll()">🗑️ ล้างข้อมูลทั้งหมด</button>
+
+  <!-- ── DOWNLOAD BUTTON (bottom) ──────────────── -->
+  <button class="btn-download" onclick="downloadSummary()">
+    📥 ดาวน์โหลดสรุปยอด (Download Summary)
+  </button>
+
+</div><!-- /.app -->
+
+<!-- ── LIGHTBOX ────────────────────────────────── -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="slip fullsize" onclick="event.stopPropagation()" />
+</div>
+
+<!-- ── TOAST ──────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<!-- App Logic -->
+<script src="app.js"></script>
+
+</body>
+</html>
